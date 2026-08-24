@@ -42,7 +42,7 @@ const seed = {
 };
 writeFileSync(join(home, "storages", "dsh-token-heatmap-wyz-cache.json"), JSON.stringify(seed));
 
-const { collectUsage } = await import("./lib/index.js");
+const { collectUsage } = await import("../lib/index.js");
 
 const ctx = {
 	get: (name) => {
