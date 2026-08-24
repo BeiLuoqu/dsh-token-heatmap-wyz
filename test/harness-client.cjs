@@ -11,7 +11,7 @@ const DS_NODE = process.env.DS_NODE || path.join(os.homedir(), "AppData", "Roami
 global.window = { __ModuleLoader__: { load: (spec) => { global.__SPEC = spec; } } };
 globalThis.fetch = () => { throw new Error("no network in harness"); };
 
-const code = fs.readFileSync(path.join(__dirname, "client", "client.js"), "utf8");
+const code = fs.readFileSync(path.join(__dirname, "..", "client", "client.js"), "utf8");
 eval(code);
 
 if (!global.__SPEC) { console.error("FATAL: bundle did not call __ModuleLoader__.load"); process.exit(1); }
@@ -87,10 +87,3 @@ const paramOk =
 if (!paramOk) { console.error("GRID PARAM FAIL"); process.exit(1); }
 
 console.log("ALL CLIENT HARNESS CHECKS PASSED");
-
-
-
-
-
-
-
