@@ -32,6 +32,14 @@ GET http://127.0.0.1:<port>/api/dsh-token-heatmap-wyz/usage
 
 返回 `{ok, days:[{date, inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, tokens, models:[...]}], models:[...], total:{...}, updatedAt}`，仅允许回环地址访问（peer-socket fence）。
 
+## 更新
+
+重新运行安装命令会取到最新发布版本（npm 安装路径）：
+
+```bash
+dsh plugin --profile web add dsh-token-heatmap-wyz
+```
+
 ## 卸载
 
 ```bash
@@ -54,3 +62,15 @@ dsh plugin --profile web remove dsh-token-heatmap-wyz
 - 纯 JS，无 JSX/TypeScript；React 一律 `React.createElement`。
 - Services：Host 用 `ctx.get()`/`inject:` 声明（`webServer`、`sessions`、`sessionPersistence`）；Client 注入 `slots`、`locale`，通过 `settings.section` 插槽注册面板。
 - 不写业务持久化到 plugin 目录；统计缓存在 `~/.dsh/storages/dsh-token-heatmap-wyz-cache.json`（与 dsh-usage-stats 相同约定）。
+
+## 开发
+
+无构建步骤，测试仅依赖 Node（≥ 20），不需要 dsh 运行时：
+
+```bash
+npm test
+```
+
+- `test/cache-prune.mjs`：缓存裁剪端到端测试（自包含，使用临时 `DSH_HOME`）；
+- `test/render-smoke.cjs`：渲染冒烟测试（以 fake React 驱动组件并检查元素树）；
+- `test/harness-client.cjs`：客户端 bundle 装配 + 纯函数单测（需要本机已全局安装 dsh CLI，以解析其中的 `react`）。
