@@ -19,6 +19,9 @@
 		"cordis.patch.yml",
 		"README.md"
 	],
+	"scripts": {
+		"test": "node test/cache-prune.mjs && node test/render-smoke.cjs && node test/harness-client.cjs"
+	},
 	"keywords": [
 		"dsh",
 		"deepseek-harness",

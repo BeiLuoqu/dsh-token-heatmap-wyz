@@ -2,6 +2,10 @@
  * Local harness: execute the dsh-token-heatmap-wyz client bundle the way the
  * browser module loader would (window.__ModuleLoader__), run apply() against
  * a mock Cordis client ctx, and unit-test the pure UI helpers.
+ *
+ * Requires the dsh CLI to be installed globally (React is resolved from its
+ * node_modules). Override the resolution root with the DS_NODE env var if
+ * your install lives elsewhere.
  */
 const fs = require("fs");
 const path = require("path");
