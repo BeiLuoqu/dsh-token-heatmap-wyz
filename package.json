@@ -1,0 +1,51 @@
+{
+	"name": "dsh-token-heatmap-wyz",
+	"version": "0.1.0",
+	"description": "dsh web 的 Token 用量热力图：固定近 26 周（周日起始对齐）按天着色、GitHub 风格、深色/浅色自适应；今日/本周/本月/累计四个总量 chip 点击即把明细表锁定到对应时段，可再点选单日；明细按 provider/model 拆分（输入/输出/缓存读/缓存写/占比）。数据全部来自本机会话日志，增量聚合 + 磁盘缓存。",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/BeiLuoqu/dsh-token-heatmap-wyz.git"
+	},
+	"type": "module",
+	"main": "lib/index.js",
+	"exports": {
+		".": "./lib/index.js",
+		"./client": "./client/client.js",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"lib",
+		"client",
+		"cordis.patch.yml",
+		"README.md"
+	],
+	"keywords": [
+		"dsh",
+		"deepseek-harness",
+		"dsh-plugin",
+		"token-usage",
+		"heatmap",
+		"统计",
+		"用量"
+	],
+	"license": "MIT",
+	"engines": {
+		"node": ">=20"
+	},
+	"peerDependencies": {
+		"@deepseek-ai/cordis": "^4.0.1"
+	},
+	"dsh": {
+		"client": {
+			"platform": "web",
+			"inject": [
+				"@deepseek-ai/dsh-client-locale",
+				"@deepseek-ai/dsh-client-runtime",
+				"@deepseek-ai/dsh-client-ui-settings"
+			]
+		},
+		"bundle": {
+			"patch": "./cordis.patch.yml"
+		}
+	}
+}
