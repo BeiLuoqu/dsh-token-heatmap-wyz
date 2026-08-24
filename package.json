@@ -6,6 +6,10 @@
 		"type": "git",
 		"url": "git+https://github.com/BeiLuoqu/dsh-token-heatmap-wyz.git"
 	},
+	"homepage": "https://github.com/BeiLuoqu/dsh-token-heatmap-wyz",
+	"bugs": {
+		"url": "https://github.com/BeiLuoqu/dsh-token-heatmap-wyz/issues"
+	},
 	"type": "module",
 	"main": "lib/index.js",
 	"exports": {
@@ -17,7 +21,8 @@
 		"lib",
 		"client",
 		"cordis.patch.yml",
-		"README.md"
+		"README.md",
+		"CHANGELOG.md"
 	],
 	"scripts": {
 		"test": "node test/cache-prune.mjs && node test/render-smoke.cjs && node test/harness-client.cjs"
@@ -32,6 +37,9 @@
 		"用量"
 	],
 	"license": "MIT",
+	"publishConfig": {
+		"access": "public"
+	},
 	"engines": {
 		"node": ">=20"
 	},
